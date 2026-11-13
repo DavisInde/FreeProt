@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "deny": [
+      "Edit(./docs/project-reference/degrees-of-lewdity/**)",
+      "Write(./docs/project-reference/degrees-of-lewdity/**)",
+      "NotebookEdit(./docs/project-reference/degrees-of-lewdity/**)"
+    ]
+  }
+}

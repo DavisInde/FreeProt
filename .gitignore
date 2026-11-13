@@ -1,0 +1,19 @@
+# Third-party reference material — study only, not redistributed.
+# Keep locally; re-fetch from upstream if you need it on another machine.
+docs/project-reference/
+
+# Editor / OS
+.DS_Store
+.idea/
+*.swp
+
+# Node (anticipated for Fase 0)
+node_modules/
+dist/
+build/
+.env
+.env.local
+
+# Logs
+*.log
+npm-debug.log*

@@ -1,10 +1,10 @@
 # Writing Executable Docs
 
-> Formula buat markdown yang **enak diskim manusia males**, tapi **padat & nggak ambigu** buat Claude — termasuk Claude Haiku di task kompleks.
+> Formula buat markdown yang **enak diskim manusia males**, tapi **padat & nggak ambigu** buat AI coding agent — termasuk model kelas kecil (Claude Haiku, Gemini Flash) di task kompleks.
 
 ## Kenapa ini ada
 
-Dokumen proyek sering jatuh di dua kutub: terlalu naratif (skimmer skip, model harus nebak) atau terlalu formal (manusia ogah baca, model baik-baik aja). Yang kita mau: **satu dokumen, dua layer** — visual scannable di luar, contract eksplisit di dalam. Tujuannya: kalau diserahin ke Haiku buat eksekusi, bugs mendekati nol **walaupun** task kompleks.
+Dokumen proyek sering jatuh di dua kutub: terlalu naratif (skimmer skip, model harus nebak) atau terlalu formal (manusia ogah baca, model baik-baik aja). Yang kita mau: **satu dokumen, dua layer** — visual scannable di luar, contract eksplisit di dalam. Tujuannya: kalau diserahin ke model kelas kecil (Haiku, Flash, dst.) buat eksekusi, bugs mendekati nol **walaupun** task kompleks.
 
 ## Prinsip (urutan prioritas)
 
@@ -81,7 +81,7 @@ Anti-pola:
 - "MUST render frame <16ms di 60fps target, diukur via Chrome DevTools Performance panel" → **Yes**
 
 ### Verify
-Section ini yang bikin Haiku stabil di kompleksitas tinggi. Model nggak harus bener-bener "ngerti", cukup eksekusi checklist. Format:
+Section ini yang bikin model kelas kecil stabil di kompleksitas tinggi. Model nggak harus bener-bener "ngerti", cukup eksekusi checklist. Format:
 - Checklist pass/fail
 - `GIVEN state, WHEN action, THEN expected`
 - Command dengan expected exit code / output
@@ -122,12 +122,12 @@ Pakai ini buat ngetes apakah satu doc udah "executable-grade":
 - [ ] Nggak ada weasel word ("ideally", "try to", "preferably", "mostly", "generally")
 - [ ] Cross-link ke doc lain (nggak duplikasi aturan)
 
-Kalau 7+ dari 10 pass, doc siap diserahin ke Haiku. <7 → revisi.
+Kalau 7+ dari 10 pass, doc siap diserahin ke model kelas kecil. <7 → revisi.
 
 ## Not included
 
 - Prompt engineering buat chat-level (bukan doc-level). Buat itu, lihat Anthropic prompt engineering docs.
-- Spec-driven workflow (brainstorm → spec → implement → review). Itu di `superpowers:brainstorming` skill dan Claude Code playbook.
+- Spec-driven workflow (brainstorm → spec → implement → review). Itu di spec-driven dev literature + playbook per-vendor (Claude Code, Gemini CLI, dsb.).
 - Format YAML/JSON machine-readable artefak proyek. Itu di spec teknis per-fase.
 
 ## References
@@ -135,5 +135,6 @@ Kalau 7+ dari 10 pass, doc siap diserahin ke Haiku. <7 → revisi.
 - [How to write a good spec for AI agents — Addy Osmani](https://addyosmani.com/blog/good-spec/)
 - [Use XML tags to structure your prompts — Claude Docs](https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/use-xml-tags)
 - [Claude Code best practices — Anthropic](https://code.claude.com/docs/en/best-practices)
+- [AGENTS.md convention](https://agents.md)
 - [Effective context engineering for AI agents — Anthropic](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)
 - [RFC 2119 — Key words for use in RFCs](https://www.rfc-editor.org/rfc/rfc2119)

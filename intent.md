@@ -1,6 +1,6 @@
 # FreeProt — Intent
 
-> Produk "kenapa" & "untuk siapa". Durable. Rules per-sesi di [`CLAUDE.md`](./CLAUDE.md); design teknis per-fase di `docs/specs/`.
+> Produk "kenapa" & "untuk siapa". Durable. Agent rules di [`AGENTS.md`](./AGENTS.md); design teknis per-fase di `docs/specs/`.
 
 ## Overview
 
@@ -22,7 +22,7 @@ Gap yang dituju: **game builder visual + block scripting + sprite pipeline terin
 ## Pengguna
 
 - **Primary — Davis** (human developer). Default desain ke "gampang dipake sendiri di Fase 2".
-- **Primary — Claude Code / AI agent.** Builder MUST expose setiap artefak (sprite, map, block script, stat def) sebagai data terstruktur machine-readable (JSON/YAML atau sejenis), bukan proprietary binary.
+- **Primary — AI coding agent** (Claude Code, Gemini CLI, atau sejenis). Builder MUST expose setiap artefak (sprite, map, block script, stat def) sebagai data terstruktur machine-readable (JSON/YAML atau sejenis), bukan proprietary binary.
 - **Secondary (nanti)** — hobby/indie dev JRPG. Bukan prioritas sampai Fase 2 selesai.
 
 ## Fase
@@ -87,9 +87,9 @@ Mekanik yang MAY diimplementasi di Fase 2, dan jadi persyaratan teknis di Fase 1
 - **Adult body customization**: slider character creator + sprite reflection. → butuh morph-capable sprite di Fase 1.
 - **Dynamic body change** via training/stat/event (muscle, weight, pregnancy). Adult baseline, MUST NOT age-progression. → butuh dynamic sprite update di Fase 1.
 - **Relationship / corruption** sebagai stat abstract.
-- **Economy** yang mencakup variasi job, termasuk "adult jobs" sebagai mekanik ekonomi dengan narasi fade-to-black/implikasi. Prose eksplisit MUST ditulis oleh Davis sendiri (lihat [`CLAUDE.md`](./CLAUDE.md) rule #2).
+- **Economy** yang mencakup variasi job, termasuk "adult jobs" sebagai mekanik ekonomi dengan narasi fade-to-black/implikasi. Prose eksplisit MUST ditulis oleh Davis sendiri (lihat [`AGENTS.md`](./AGENTS.md) rule #2).
 
-Semua mekanik di atas MUST comply dengan [`CLAUDE.md`](./CLAUDE.md) rule #1 (no age-coding) + #2 (no explicit prose authored by Claude).
+Semua mekanik di atas MUST comply dengan [`AGENTS.md`](./AGENTS.md) rule #1 (no age-coding) + #2 (no explicit prose authored by the agent).
 
 ## Non-goals (product-level)
 
@@ -109,7 +109,7 @@ Kalau ini kejadian = proyek gagal walaupun teknisnya "jalan":
 
 ## Boundaries
 
-Ringkasan untuk cross-reference. Rule detailed + enforcement di [`CLAUDE.md`](./CLAUDE.md).
+Ringkasan untuk cross-reference. Rule detailed + enforcement di [`AGENTS.md`](./AGENTS.md).
 
 ### ✅ Always
 - Build adult-baseline character systems, relationship/corruption stats, exposure/pregnancy mechanics — semua aman.
@@ -121,19 +121,19 @@ Ringkasan untuk cross-reference. Rule detailed + enforcement di [`CLAUDE.md`](./
 
 ### 🚫 Never
 - Build age-progression mekanik (child → adult).
-- Author explicit sexual prose (Claude's output).
+- Author explicit sexual prose (agent's output).
 - Edit `docs/project-reference/degrees-of-lewdity/`.
 
 ## Not included
 
 Doc ini nggak cover:
 
-- Rules per-session / enforcement → [`CLAUDE.md`](./CLAUDE.md).
+- Rules per-session / enforcement → [`AGENTS.md`](./AGENTS.md).
 - Design teknis per-fase (arsitektur modul, data model, tech stack version) → `docs/specs/YYYY-MM-DD-<topic>.md`.
 - Doc-writing formula → [`docs/meta/writing-executable-docs.md`](./docs/meta/writing-executable-docs.md).
 
 ## References
 
-- [`CLAUDE.md`](./CLAUDE.md) — session rules + content boundary enforcement
+- [`AGENTS.md`](./AGENTS.md) — agent rules + content boundary enforcement
 - [`docs/meta/writing-executable-docs.md`](./docs/meta/writing-executable-docs.md) — doc-writing formula (pattern dokumen ini)
 - `docs/project-reference/degrees-of-lewdity/` — study-only reference (gitignored, read-only enforced via `.claude/settings.json`)

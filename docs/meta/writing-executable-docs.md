@@ -18,52 +18,7 @@ Dokumen proyek sering jatuh di dua kutub: terlalu naratif (skimmer skip, model h
 
 ## Template skeleton
 
-Tiap doc executable (spec, intent, playbook, rules) pakai pola section ini. Urutan matter — context dulu, baru rule, baru verification.
-
-```markdown
-# <Judul>
-
-> <TL;DR 1 kalimat. Siapapun yang baca ini pertama kali harus tahu doc ini buat apa.>
-
-## Overview
-<2–4 kalimat. Bahasa santai boleh. Konteks: ini apa, siapa pembacanya, kapan dipakai.>
-
-## Why
-<1 paragraf. Masalah yang doc ini pecahin. Tanpa ini, orang ngerjain hal bodoh apa.>
-
-## Contract
-<Rule formal. Pakai MUST/SHOULD/MAY/NEVER. Tiap line konkret & verifiable.>
-
-- MUST ...
-- MUST NOT ...
-- SHOULD ...
-- MAY ...
-
-## Verify
-<Cara ngetes contract-nya terpenuhi. Satu checklist, satu command, atau GIVEN–WHEN–THEN.>
-
-- [ ] GIVEN X, WHEN Y, THEN Z
-- [ ] `command --flag` exit 0
-- [ ] File di `src/path/to/file.ts` berisi `expectedToken`
-
-## Boundaries
-<Three-tier dengan emoji anchor.>
-
-### ✅ Always
-- <action tanpa approval>
-
-### ⚠️ Ask first
-- <action yang butuh review>
-
-### 🚫 Never
-- <prohibition absolute>
-
-## Not included
-<Scope negatif. Apa yang di luar dokumen ini. Link ke dokumen lain kalau ada.>
-
-## References
-<Link ke related doc, source, atau upstream.>
-```
+Tiap doc executable (spec, intent, playbook, rules) pakai pola section ini. Urutan matter — context dulu, baru rule, baru verification. Copy-paste starter-nya ada di [`docs/templates/spec-template.md`](../templates/spec-template.md) — dipisah dari file ini biar nggak ada dua sumber kebenaran buat skeleton yang sama.
 
 ## Penjelasan tiap section
 

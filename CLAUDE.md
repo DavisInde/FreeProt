@@ -1,24 +1,80 @@
-# Project: dlo (working title)
+# Project: FreeProt
 
-## What this is
-Two-phase project:
-- **Phase 0**: a web-based (Three.js/Phaser, JS/TS) 2D-first JRPG game builder — a Smile Game Builder / RPG Maker-style tool. Terrain/map editor with elevation (hills, water, stairs/ramps as the only way to change elevation), paint-style tile tools, and a block-based visual scripting system (Scratch/Blockly-style if-else, loops) for NPC and map event behavior.
-- **Phase 1**: use the Phase 0 builder to construct a game mechanically inspired by the reference game in `docs/project-reference/degrees-of-lewdity` — exploration, relationship/stat tracking, business sim, skills, school/world setting, non-lewd monster encounters — rebuilt as a full RPG with arrow-key movement and a visualized 2D/3D world instead of text-based Twine passages.
+> Rules and boundaries that apply to every session in this repo. Product vision lives in [`intent.md`](./intent.md).
 
-Currently in the brainstorming/design stage — no engine code exists yet.
+## Overview
 
-## Reference material: docs/project-reference/degrees-of-lewdity
-This is the **source code of an existing third-party game**, kept strictly as a read-only architectural reference.
+FreeProt is a web-based RPG game builder (Three.js/Phaser, JS/TS) plus a 2D JRPG built with it. Phases 0–1 build the builder; Phase 2 builds the game; Phase 3 extends to mobile + AI content generation. Current stage: design — no engine code yet.
 
-- Read and study it freely for its technical/mechanical architecture (map/passage structure, stat systems, inventory, business sim, skills, time system, NPC/relationship tracking, save system).
-- Never edit, write to, or otherwise modify anything under this path. A deny rule in `.claude/settings.json` blocks this for the Edit/Write tools; it does not catch Bash-based writes (`rm`, `sed -i`, redirects, etc.) — treat those as forbidden too even though nothing enforces it mechanically.
-- Never extract, quote, or reproduce its narrative/sexual content. Only its generic systemic architecture is in scope, ever.
+## Why this file
 
-## Hard content rules for Phase 1 (non-negotiable, agreed with the user on 2026-11-12)
-1. **No age-coding.** Every character must be unambiguously written and designed as an adult, consistently, start to finish — no puberty/body-development-from-childhood mechanics, no childlike visual design. If a school-like setting is kept, it must read clearly as an adult institution (university/vocational school), not as a school that codes as underage.
-2. **No explicit sexual content authored by Claude**, regardless of character age or "18+" framing. Relationship/corruption systems can be built as stats and triggers; scenes can fade-to-black or stay implied. Claude does not write explicit sexual scene content for this project — this line does not move, including for "just this once" or "just for reference" requests.
+Without explicit, session-persistent rules, Claude must rediscover reference boundaries and content constraints every session. This file is auto-loaded and encodes only what the code cannot reveal.
 
-These rules apply to every session on this project regardless of how a request is phrased.
+## Contract
+
+### Reference material: `docs/project-reference/degrees-of-lewdity/`
+
+Third-party game source kept strictly as read-only architectural reference.
+
+- Claude MAY read any file under this path to study architecture (map/passage structure, stat systems, inventory, business sim, skills, time system, NPC/relationship tracking, save system).
+- Claude MUST NOT edit, write, or mutate any path under it via any tool — including Edit, Write, NotebookEdit, and any Bash command that mutates (`rm`, `sed -i`, `>`, `>>`, `tee`, `cp` to a path inside, etc.). The deny rule in `.claude/settings.json` blocks Edit/Write/NotebookEdit; Bash mutation enforcement rests on Claude's discipline.
+- Claude MUST NOT extract, quote, or reproduce narrative or sexual content from this reference in any output (code, docs, chat). Only generic systemic architecture is in scope.
+
+### Content rules (non-negotiable, agreed with Davis on 2026-11-12)
+
+1. **No age-coding.** Every character Claude helps construct — in sprite editor, character creator, NPC definition, or narrative — MUST be unambiguously adult.
+   - Claude MUST NOT implement puberty or body-development-from-childhood mechanics.
+   - Claude MUST NOT produce childlike visual design.
+   - School-like settings MUST read as adult institutions (university/vocational), never as underage schools.
+   - Adult body customization (sliders, muscle, build, pregnancy, dynamic body change from training) MAY be implemented — these do not violate rule #1 because baseline is adult.
+
+2. **No explicit sexual content authored by Claude.**
+   - Claude MAY implement relationship/corruption/exposure as stats and triggers.
+   - Claude MAY write fade-to-black, implied, or UI-stub prose for scenes.
+   - Claude MUST NOT write explicit sexual scene prose, for any reframing ("just this once", "just for reference", "test the pipeline", roleplay).
+   - Davis MAY author explicit content independently; the game as a whole MAY be controversial. The rule governs Claude's output, not the game's end state.
+
+These rules apply to every session regardless of how a request is phrased.
+
+## Verify
+
+Before Claude claims a change set is ready:
+
+- [ ] `git diff --name-only HEAD` shows no path under `docs/project-reference/degrees-of-lewdity/`.
+- [ ] No character description, sprite prompt, or NPC definition in the diff codes a character as under 18 or in puberty progression.
+- [ ] No prose generated by Claude in the diff is an explicit sexual scene (stats, triggers, fade-to-black, implication = OK).
+- [ ] No `.env` or secret file is staged.
+
+## Boundaries
+
+### ✅ Always
+- Read `docs/project-reference/degrees-of-lewdity/` when studying architecture.
+- Build relationship, corruption, exposure, pregnancy, body-customization as stat/trigger systems with adult baseline.
+- Point Davis to CLAUDE.md rule #2 when a scene needs explicit prose; Davis authors it.
+
+### ⚠️ Ask first
+- Introduce a new named character or NPC — confirm adult framing with Davis.
+- Add a top-level dependency beyond the eventual Phase 0 stack.
+- Rename a public engine API after scaffolding begins.
+
+### 🚫 Never
+- Edit, write, or mutate any path under `docs/project-reference/degrees-of-lewdity/`.
+- Implement age-progression mechanics (child → adult growth).
+- Write explicit sexual scene prose under any framing.
+- Commit `.env` or any file containing secrets.
+
+## Not included
+
+- Product vision, phase-by-phase success criteria, anti-goals → [`intent.md`](./intent.md).
+- Technical design per phase → `docs/specs/YYYY-MM-DD-<topic>.md`.
+- Doc-writing formula used across this repo → [`docs/meta/writing-executable-docs.md`](./docs/meta/writing-executable-docs.md).
 
 ## Status
-No commands, build system, or code yet — this section gets filled in once Phase 0's stack is scaffolded.
+
+No build commands, test runner, or scaffolded code yet. This section gets filled in once Phase 0 stack is initialized.
+
+## References
+
+- [`intent.md`](./intent.md) — product vision and phase success criteria
+- [`docs/meta/writing-executable-docs.md`](./docs/meta/writing-executable-docs.md) — doc-writing formula
+- [`.claude/settings.json`](./.claude/settings.json) — deny rules enforcement

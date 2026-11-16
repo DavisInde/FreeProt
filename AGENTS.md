@@ -4,7 +4,7 @@
 
 ## Overview
 
-FreeProt is a web-based RPG game builder (Three.js/Phaser, JS/TS) plus a 2D JRPG built with it. Phases 0–1 build the builder; Phase 2 builds the game; Phase 3 extends to mobile + AI content generation. Current stage: design — no engine code yet.
+FreeProt is a 2D RPG that clones and upgrades DoL's mechanics, written from scratch with no generic engine/builder underneath. Phase 1 builds the game directly; Phase 2 builds authoring tools to speed up asset production (Davis's own tooling — Claude Code and/or OpenCode may both touch this repo); Phase 3 extends to mobile + AI content generation. Current stage: design — no game code yet.
 
 ## Why this file
 
@@ -54,8 +54,8 @@ Before the agent claims a change set is ready:
 
 ### ⚠️ Ask first
 - Introduce a new named character or NPC — confirm adult framing with Davis.
-- Add a top-level dependency beyond the eventual Phase 0 stack.
-- Rename a public engine API after scaffolding begins.
+- Add a top-level dependency beyond what's already agreed for the current phase's stack.
+- Rename a core module's public API after scaffolding begins.
 
 ### 🚫 Never
 - Edit, write, or mutate any path under `docs/project-reference/degrees-of-lewdity/`.
@@ -71,7 +71,7 @@ Before the agent claims a change set is ready:
 
 ## Status
 
-No build commands, test runner, or scaffolded code yet. This section gets filled in once Phase 0 stack is initialized.
+No build commands, test runner, or scaffolded code yet. This section gets filled in once Phase 1's stack is initialized.
 
 ## References
 

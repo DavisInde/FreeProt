@@ -59,9 +59,8 @@
 ## Not included
 
 - Prinsip & rationale per-section → [`docs/meta/writing-executable-docs.md`](../meta/writing-executable-docs.md).
-- Contoh terisi penuh → lihat [`docs/specs/2026-11-13-fase-0-engine-design.md`](../specs/2026-11-13-fase-0-engine-design.md) sebagai referensi langsung.
+- Contoh spec terisi penuh — belum ada per rewrite Fase 1/2 (lihat `intent.md`); tambahkan link di sini begitu spec teknis pertama Fase 1 ditulis.
 
 ## References
 
 - [`docs/meta/writing-executable-docs.md`](../meta/writing-executable-docs.md) — formula lengkap + anti-pola + checklist validasi
-- [`docs/specs/2026-11-13-fase-0-engine-design.md`](../specs/2026-11-13-fase-0-engine-design.md) — contoh spec teknis yang pakai template ini
